@@ -1,7 +1,7 @@
 plugins {
-    id("com.github.johnrengelman.shadow") version "7.1.2"
-    id("io.micronaut.crac") version "3.7.4"
-    id("io.micronaut.application") version "3.7.4"
+    id("com.gradleup.shadow") version "9.3.0"
+    id("io.micronaut.crac") version "4.6.1"
+    id("io.micronaut.application") version "4.6.1"
 }
 
 version = "0.1"
@@ -18,8 +18,9 @@ dependencies {
     implementation("io.micronaut.crac:micronaut-crac")
     implementation("jakarta.annotation:jakarta.annotation-api")
     runtimeOnly("ch.qos.logback:logback-classic")
-    implementation("io.micronaut:micronaut-validation")
-
+    implementation("io.micronaut.validation:micronaut-validation")
+    implementation("javax.validation:validation-api:2.0.1.Final")
+    runtimeOnly("org.fusesource.jansi:jansi:2.4.2")
 }
 
 
@@ -27,8 +28,8 @@ application {
     mainClass.set("com.example.Application")
 }
 java {
-    sourceCompatibility = JavaVersion.toVersion("11")
-    targetCompatibility = JavaVersion.toVersion("11")
+    sourceCompatibility = JavaVersion.toVersion("17")
+    targetCompatibility = JavaVersion.toVersion("17")
 }
 
 graalvmNative.toolchainDetection = false
